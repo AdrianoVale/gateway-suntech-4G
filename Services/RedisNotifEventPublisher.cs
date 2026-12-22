@@ -31,16 +31,22 @@ public sealed class RedisNotifEventPublisher : INotifEventPublisher
         _logger = logger;
     }
 
-    public void PublishDeviceEvent(string deviceId, int msgTypeId)
+    // Brasília: UTC-3 fixo (o Brasil não adota horário de verão desde 2019).
+    private static readonly TimeSpan BrasiliaOffset = TimeSpan.FromHours(-3);
+
+    public void PublishDeviceEvent(string deviceId, int msgTypeId, DateTimeOffset? eventAtUtc = null)
     {
         if (!RelevantTypes.Contains(msgTypeId))
             return;
 
         // Fire-and-forget: falha na notificação não bloqueia o fluxo principal.
-        _ = PublishAsync(deviceId, msgTypeId);
+        _ = PublishAsync(deviceId, msgTypeId, eventAtUtc);
     }
 
-    private async Task PublishAsync(string deviceId, int msgTypeId)
+    internal static string FormatBrasilia(DateTimeOffset eventAtUtc)
+        => eventAtUtc.ToOffset(BrasiliaOffset).ToString("dd/MM/yyyy HH:mm:ss", CultureInfo.InvariantCulture);
+
+    private async Task PublishAsync(string deviceId, int msgTypeId, DateTimeOffset? eventAtUtc)
     {
         try
         {
@@ -53,7 +59,8 @@ public sealed class RedisNotifEventPublisher : INotifEventPublisher
                 code        = msgTypeId,
                 device_id   = deviceId,
                 origin      = "gateway",
-                occurred_at = DateTimeOffset.UtcNow.ToString("O")
+                occurred_at = DateTimeOffset.UtcNow.ToString("O"),
+                event_at_br = FormatBrasilia(eventAtUtc ?? DateTimeOffset.UtcNow)
             });
 
             var db = _redis.GetDatabase();
@@ -70,5 +77,5 @@ public sealed class RedisNotifEventPublisher : INotifEventPublisher
 /// <summary>Versão no-op usada quando a Central de Notificações está desativada.</summary>
 public sealed class NullNotifEventPublisher : INotifEventPublisher
 {
-    public void PublishDeviceEvent(string deviceId, int msgTypeId) { }
+    public void PublishDeviceEvent(string deviceId, int msgTypeId, DateTimeOffset? eventAtUtc = null) { }
 }

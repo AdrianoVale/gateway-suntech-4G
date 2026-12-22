@@ -12,5 +12,7 @@ public interface INotifEventPublisher
     /// é um dos códigos que geram notificação ao cliente final. Códigos fora do
     /// catálogo são ignorados internamente.
     /// </summary>
-    void PublishDeviceEvent(string deviceId, int msgTypeId);
+    /// <param name="eventAtUtc">Data/hora do evento extraída do pacote do rastreador (UTC);
+    /// é enviada formatada em horário de Brasília (dd/MM/yyyy HH:mm:ss).</param>
+    void PublishDeviceEvent(string deviceId, int msgTypeId, DateTimeOffset? eventAtUtc = null);
 }

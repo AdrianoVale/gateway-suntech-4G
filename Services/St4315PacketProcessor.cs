@@ -201,7 +201,7 @@ public sealed class St4315PacketProcessor : IGatewayPacketProcessor
             // Fire-and-forget: falha no Hub não bloqueia o fluxo principal
             _ = _hubPublisher.PublishAsync(deviceId, positionRecord);
             // Fire-and-forget: eventos de alerta (pânico/bateria/etc.) p/ a Central de Notificações
-            _notifPublisher.PublishDeviceEvent(deviceId, positionRecord.MsgTypeId);
+            _notifPublisher.PublishDeviceEvent(deviceId, positionRecord.MsgTypeId, positionRecord.DatetimeUtc);
             _metrics.SetDevicesConnected(_deviceRegistry.Count);
             _metrics.SetCommandsPending(_commandRegistry.Count);
             _positionPersistenceService.PendingCacheCount();

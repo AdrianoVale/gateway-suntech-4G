@@ -33,7 +33,7 @@ public sealed class PositionHubPublisher : IPositionHubPublisher
 
             group = PositionHub.GroupName(deviceId);
             _logger.LogDebug(
-                "Hub: enviando evento NovaPos para grupo {Group}. deviceId={DeviceId}, lat={Lat}, lon={Lon}, speed={Speed}, degree={Degree}, gps={Gps}, ign={Ign}, block={Block}, batMainOriginal={BatMainOriginal}, batMainEnviado={BatMainEnviado}, dtUnix={DtUnix}",
+                "Hub: enviando evento NovaPos para grupo {Group}. deviceId={DeviceId}, lat={Lat}, lon={Lon}, speed={Speed}, degree={Degree}, gps={Gps}, ign={Ign},                 block={Block}, sat={Sat}, batMainOriginal={BatMainOriginal}, batMainEnviado={BatMainEnviado}, dtUnix={DtUnix}",
                 group,
                 deviceId,
                 position.Latitude,
@@ -43,6 +43,7 @@ public sealed class PositionHubPublisher : IPositionHubPublisher
                 position.Gps,
                 position.Ign,
                 position.Block,
+                                position.Sat,
                 position.BatMain,
                 batMainToSend,
                 position.DatetimeUtc.ToUnixTimeSeconds());
@@ -62,7 +63,7 @@ public sealed class PositionHubPublisher : IPositionHubPublisher
                 dt      = position.DatetimeUtc.ToUnixTimeSeconds()
             });
             _logger.LogDebug(
-                "Hub: evento NovaPos enviado com sucesso para grupo {Group}. deviceId={DeviceId}, lat={Lat}, lon={Lon}, speed={Speed}, degree={Degree}, gps={Gps}, ign={Ign}, block={Block}, batMainOriginal={BatMainOriginal}, batMainEnviado={BatMainEnviado}, dtUnix={DtUnix}",
+                "Hub: evento NovaPos enviado com sucesso para grupo {Group}. deviceId={DeviceId}, lat={Lat}, lon={Lon}, speed={Speed}, degree={Degree}, gps={Gps}, ign={Ign},                 block={Block}, sat={Sat}, batMainOriginal={BatMainOriginal}, batMainEnviado={BatMainEnviado}, dtUnix={DtUnix}",
                 group,
                 deviceId,
                 position.Latitude,
@@ -72,6 +73,7 @@ public sealed class PositionHubPublisher : IPositionHubPublisher
                 position.Gps,
                 position.Ign,
                 position.Block,
+                                position.Sat,
                 position.BatMain,
                 batMainToSend,
                 position.DatetimeUtc.ToUnixTimeSeconds());
@@ -80,7 +82,7 @@ public sealed class PositionHubPublisher : IPositionHubPublisher
         {
             _logger.LogError(
                 ex,
-                "Hub: falha ao enviar evento NovaPos para grupo {Group}. deviceId={DeviceId}, lat={Lat}, lon={Lon}, speed={Speed}, degree={Degree}, gps={Gps}, ign={Ign}, block={Block}, batMainOriginal={BatMainOriginal}, dtUnix={DtUnix}, dt={DatetimeUtc}",
+                "Hub: falha ao enviar evento NovaPos para grupo {Group}. deviceId={DeviceId}, lat={Lat}, lon={Lon}, speed={Speed}, degree={Degree}, gps={Gps}, ign={Ign},                 block={Block}, sat={Sat}, batMainOriginal={BatMainOriginal}, dtUnix={DtUnix}, dt={DatetimeUtc}",
                 group,
                 deviceId,
                 position.Latitude,
@@ -90,6 +92,7 @@ public sealed class PositionHubPublisher : IPositionHubPublisher
                 position.Gps,
                 position.Ign,
                 position.Block,
+                                position.Sat,
                 position.BatMain,
                 position.DatetimeUtc.ToUnixTimeSeconds(),
                 position.DatetimeUtc);
