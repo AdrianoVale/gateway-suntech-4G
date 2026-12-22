@@ -57,6 +57,7 @@ public sealed class PositionHubPublisher : IPositionHubPublisher
                 gps     = position.Gps,
                 ign     = position.Ign,
                 block   = position.Block,
+                sat     = position.Sat,
                 batMain = batMainToSend,
                 dt      = position.DatetimeUtc.ToUnixTimeSeconds()
             });
